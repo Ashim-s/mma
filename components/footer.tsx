@@ -1,8 +1,38 @@
 "use client"
 
-import { Facebook, Instagram, Twitter, Youtube } from "lucide-react"
+import { Facebook, Instagram,Youtube } from "lucide-react"
 
 export default function Footer() {
+
+  const openLink = (type:string) => {
+    let url;
+
+    switch (type) {
+      case 'map':
+        url = "https://maps.app.goo.gl/ub6mtSHrvNBwKkFv9";
+        break;
+      case 'phone':
+
+        url = `tel:${9843543996}`;
+        break;
+      case 'email':
+        url = `mailto:asim.karki.ak8@gmail.com`;
+        break;
+      case 'youtube':
+        url = `https://www.youtube.com/@vardanpdpradhan6974`;
+        break;
+        case 'instagram':
+        url = `https://www.instagram.com/kyokushinpradhan?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==`;
+        break;
+      default:
+        console.error("Unknown link type provided.");
+        return;
+    }
+
+    // Open the URL in a new tab securely
+    window.open(url, "_blank", "noopener noreferrer");
+  };
+
   return (
     <footer className="bg-secondary/20 border-t border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -76,30 +106,27 @@ export default function Footer() {
           <div className="space-y-4">
             <h4 className="font-semibold">Follow Us</h4>
             <div className="flex gap-4">
-              <a
-                href="#"
-                className="w-10 h-10 bg-card rounded-lg flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"
+              <button
+                  onClick={() =>openLink('instagram')}
+                className=" cursor-pointer w-10 h-10 bg-card rounded-lg flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"
               >
                 <Facebook size={20} />
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 bg-card rounded-lg flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"
+              </button>
+              <button
+                  onClick={() =>openLink('instagram')}
+                className=" cursor-pointer w-10 h-10 bg-card rounded-lg flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"
               >
                 <Instagram size={20} />
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 bg-card rounded-lg flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"
-              >
-                <Twitter size={20} />
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 bg-card rounded-lg flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"
+              </button>
+              <button
+                  aria-label="Send an Youtube to https://https://www.youtube.com/@vardanpdpradhan6974"
+                  role="link"
+                  onClick={() =>openLink('youtube')}
+
+                  className="cursor-pointer w-10 h-10 bg-card rounded-lg flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"
               >
                 <Youtube size={20} />
-              </a>
+              </button>
             </div>
           </div>
         </div>

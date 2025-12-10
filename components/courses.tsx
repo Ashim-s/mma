@@ -4,27 +4,27 @@ import { Clock, Users, Trophy } from "lucide-react"
 
 const courses = [
   {
-    title: "Boxing Fundamentals",
-    image: "/professional-boxing-training-class.jpg",
+    title: "Kick Boxing",
+    image: "/kickboxing.webp",
     level: "Beginner",
     duration: "8 weeks",
-    students: "24",
+    students: "10",
     description: "Learn proper stance, footwork, and striking techniques from basics to advanced combinations.",
   },
   {
-    title: "Brazilian Jiu-Jitsu Basics",
-    image: "/bjj-grappling-wrestling-training-class.jpg",
+    title: "MMA",
+    image: "/mma.webp",
     level: "Beginner",
     duration: "12 weeks",
-    students: "32",
+    students: "10",
     description: "Master essential grappling techniques, submissions, and positional control.",
   },
   {
-    title: "Kickboxing Intensive",
-    image: "/kickboxing-muay-thai-class-training.jpg",
+    title: "Wrestling",
+    image: "/wrestling2.webp",
     level: "Intermediate",
     duration: "10 weeks",
-    students: "18",
+    students: "4",
     description: "Combine punching and kicking techniques with high-intensity cardio conditioning.",
   },
   {
@@ -32,26 +32,36 @@ const courses = [
     image: "/mma-fight-camp-training-mixed-martial-arts.jpg",
     level: "Advanced",
     duration: "16 weeks",
-    students: "12",
+    students: "10",
     description: "Comprehensive training for aspiring fighters including wrestling, striking, and fight strategy.",
   },
   {
     title: "Fitness & Conditioning",
-    image: "/fitness-training-gym-workout-conditioning.jpg",
+    image: "/fitness.webp",
     level: "All Levels",
     duration: "6 weeks",
-    students: "40",
+    students: "10",
     description: "Build strength, endurance, and athleticism with MMA-specific conditioning routines.",
   },
   {
     title: "Kids MMA Program",
-    image: "/kids-martial-arts-training-children-class.jpg",
+    image: "/kids.webp",
     level: "Kids (6-12)",
     duration: "Ongoing",
-    students: "35",
+    students: "5",
     description: "Fun and safe introduction to martial arts for children with focus on discipline and confidence.",
   },
-]
+];
+
+const handleSubmit = (e:any,title:string) => {
+  e.preventDefault();
+
+  const phone = "9779843460533"; // Your WhatsApp number
+  const text = encodeURIComponent(`Enquiry on ${title} enrollment `);
+
+  const url = `https://wa.me/${phone}?text=${text}`;
+  window.open(url, "_blank");
+};
 
 export default function Courses() {
   return (
@@ -76,11 +86,11 @@ export default function Courses() {
               }}
             >
               {/* Course Image */}
-              <div className="relative h-48 overflow-hidden bg-muted">
+              <div className="relative h-70 overflow-hidden bg-muted">
                 <img
                   src={course.image || "/placeholder.svg"}
                   alt={course.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                  className="w-full h-full object-cover group-hover:scale-90 transition-transform duration-300"
                 />
                 <div className="absolute top-4 right-4 bg-primary px-3 py-1 rounded-full text-xs font-semibold">
                   {course.level}
@@ -108,7 +118,7 @@ export default function Courses() {
                   </div>
                 </div>
 
-                <button className="w-full py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity font-medium">
+                <button onClick={(event)=>{handleSubmit(event,course.title)}} className="cursor-pointer w-full py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity font-medium">
                   Enroll Now
                 </button>
               </div>
