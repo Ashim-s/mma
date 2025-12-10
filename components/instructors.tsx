@@ -4,33 +4,33 @@ import { Star } from "lucide-react"
 
 const instructors = [
   {
-    name: 'Marcus "The Titan" Johnson',
-    specialty: "Boxing & Strength",
+    name: 'Vardan Prasad Pradhan',
+    specialty: "Kickboxing & MMA & Wrestling",
     experience: "15 years",
     rating: 4.9,
-    image: "/professional-mma-boxing-coach-male-trainer.jpg",
+    image: "/vardhan.webp",
   },
   {
-    name: "Sofia Martinez",
-    specialty: "BJJ & Grappling",
+    name: "Kyokushin Pradhan",
+    specialty: "Kickboxing Karate & MMA & Wrestling",
     experience: "12 years",
     rating: 4.95,
-    image: "/professional-mma-brazilian-jiu-jitsu-female-instru.jpg",
+    image: "/kyoshin.webp",
   },
-  {
-    name: "Chen Wei",
-    specialty: "Kickboxing & Flexibility",
-    experience: "10 years",
-    rating: 4.85,
-    image: "/professional-kickboxing-instructor-muay-thai-train.jpg",
-  },
-  {
-    name: 'James "The Lion" Rhodes',
-    specialty: "MMA & Conditioning",
-    experience: "18 years",
-    rating: 4.92,
-    image: "/professional-mma-fighter-coach-conditioning.jpg",
-  },
+  // {
+  //   name: "Chen Wei",
+  //   specialty: "Kickboxing & Flexibility",
+  //   experience: "10 years",
+  //   rating: 4.85,
+  //   image: "/professional-kickboxing-instructor-muay-thai-train.jpg",
+  // },
+  // {
+  //   name: 'James "The Lion" Rhodes',
+  //   specialty: "MMA & Conditioning",
+  //   experience: "18 years",
+  //   rating: 4.92,
+  //   image: "/professional-mma-fighter-coach-conditioning.jpg",
+  // },
 ]
 
 export default function Instructors() {
@@ -56,11 +56,11 @@ export default function Instructors() {
               }}
             >
               {/* Image */}
-              <div className="relative h-48 overflow-hidden bg-muted">
+              <div className="relative h-auto overflow-hidden bg-muted">
                 <img
                   src={instructor.image || "/placeholder.svg"}
                   alt={instructor.name}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                  className="w-full h-full object-cover group-hover:scale-90 transition-transform duration-300"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
@@ -80,7 +80,7 @@ export default function Instructors() {
                   </div>
                 </div>
 
-                <button className="w-full py-2 bg-primary/20 text-primary rounded-lg hover:bg-primary hover:text-primary-foreground transition-colors font-medium">
+                <button className="cursor-pointer w-full py-2 bg-primary/20 text-primary rounded-lg hover:bg-primary hover:text-primary-foreground transition-colors font-medium">
                   View Profile
                 </button>
               </div>
